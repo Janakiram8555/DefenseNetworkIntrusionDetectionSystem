@@ -45,7 +45,7 @@ jobs:
       - name: Run tests
         run: |
           if [ -d tests ] || ls test_*.py *_test.py 1> /dev/null 2>&1; then
-            pytest
+            PYTHONPATH=. pytest
           else
             echo "No tests found, skipping pytest."
           fi
