@@ -1,0 +1,45 @@
+data:
+  raw_path: "data/UNSW_NB15_training-set.csv"
+  target_col: "label"
+  test_size: 0.2
+  val_size: 0.2
+  random_state: 42
+
+features:
+  numeric_cols:
+    - "dur"
+    - "spkts"
+    - "dpkts"
+    - "sbytes"
+    - "dbytes"
+    - "rate"
+    - "sttl"
+    - "dttl"
+    - "sload"
+    - "dload"
+    - "sinpkt"
+    - "dinpkt"
+  categorical_cols:
+    - "proto"
+    - "service"
+    - "state"
+
+thresholding:
+  metric: "expected_cost"
+  min_precision: 0.60
+  false_negative_cost: 5.0
+  false_positive_cost: 1.0
+  default_threshold: 0.5
+
+model:
+  name: "DefenseIntrusionDetector"
+  alias: "Champion"
+  tracking_uri: "sqlite:///mlflow.db"
+  experiment_name: "defense-network-intrusion"
+  xgboost:
+    n_estimators: 250
+    learning_rate: 0.05
+    max_depth: 5
+    subsample: 0.8
+    colsample_bytree: 0.8
+    random_state: 42

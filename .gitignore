@@ -15,6 +15,7 @@
 !/tests/**
 !/docker/
 !/config/
+!/config/**
 # ==========================================
 # Keep essential root config & CI files
 # ==========================================
