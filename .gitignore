@@ -1,0 +1,50 @@
+# ==========================================
+# Ignore everything by default
+# ==========================================
+*
+
+# Allow Git to traverse into subdirectories
+!*/
+
+# ==========================================
+# Keep all code files inside src/
+# ==========================================
+!/src/
+!/tests/
+!/docker/
+!/config/
+# ==========================================
+# Keep essential root config & CI files
+# ==========================================
+!.gitignore
+!.dockerignore
+!Dockerfile
+!docker-compose.yml
+!requirements.txt
+!pyproject.toml
+!README.md
+!.github/
+!.github/workflows/
+!.github/workflows/ci.yml
+
+# ==========================================
+# Always ignore caches, venvs & secrets
+# (even if they appear inside src/)
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+myenv/
+.venv/
+env/
+ENV/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.env
+.env.*
+*.pem
+*.key
+*.log
