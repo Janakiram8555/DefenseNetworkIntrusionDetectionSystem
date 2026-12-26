@@ -1,7 +1,7 @@
 import json
 from contextlib import asynccontextmanager
 from pathlib import Path
-
+import numpy as np
 import mlflow.sklearn
 import pandas as pd
 import yaml
@@ -47,7 +47,7 @@ def predict(items: list[networkFlowInput]):
     raise HTTPException(400, "Input list cannot be empty.")
 
   df = pd.DataFrame([i.model_dump() for i in items])[app.state.cols]
-  probs = app.state.model.predict_proba(df)[:, 1]
+  probs = np.asarray(app.state.model.predict_proba(df))[:, 1]
   t = float(app.state.threshold)
 
   results = [
